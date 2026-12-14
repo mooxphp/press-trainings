@@ -1,25 +1,27 @@
 <?php
 
-namespace Moox\PressWiki;
+declare(strict_types=1);
+
+namespace Moox\PressTrainings\Plugins;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Filament\Support\Concerns\EvaluatesClosures;
-use Moox\PressWiki\Resources\WpWikiResource;
+use Moox\PressTrainings\Resources\WpTrainingsTopicResource;
 
-class WpWikiPlugin implements Plugin
+class WpTrainingsTopicPlugin implements Plugin
 {
     use EvaluatesClosures;
 
     public function getId(): string
     {
-        return 'wp-wiki';
+        return 'wp-trainings-topic';
     }
 
     public function register(Panel $panel): void
     {
         $panel->resources([
-            WpWikiResource::class,
+            WpTrainingsTopicResource::class,
         ]);
     }
 
